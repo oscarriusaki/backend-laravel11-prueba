@@ -1,0 +1,18 @@
+services:
+  postgres:
+    container_name: postgres-cnidai
+    image: postgres:17.2-alpine3.20
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_DATABASE}
+    volumes:
+      - 'cnidai-data:/postgres-data'
+    ports:
+      - '${DB_PORT}:5432'
+ 
+
+volumes:
+  cnidai-data: {}
